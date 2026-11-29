@@ -38,7 +38,7 @@ Live: https://mohdsohailbaig786-lab.github.io/3d-duniya/
 
 Edit the clearly marked CONFIG and NOTES at the top of index.html for labels, colors and the category list. Model builders and animation functions are in the same HTML file. Adding a label alone does not create a new model: add its builder too. Serve this folder with any static HTTP server, or enable GitHub Pages from main/root. No package installation, build process, external models, images or fonts.
 
-The only runtime dependency is the local three.min.js: vendored Three.js r128 with its MIT license included. Keep this file next to index.html. There is no runtime CDN dependency. Total source is approximately 660 KB before transfer compression.
+The only runtime dependency is the local three.min.js: vendored Three.js r128 with its MIT license included. Keep this file next to index.html. There is no runtime CDN dependency. The vendored library is approximately 604 KB; the HTML and documentation add a small amount. Transfer compression may reduce the download.
 
 ## Controls and learning
 
@@ -48,7 +48,7 @@ Phone: select a category and item, drag to rotate, pinch to zoom. Desktop: drag 
 
 One selected scene only; old geometry disposed; low-poly primitives; pixel ratio capped at 1.5; animation throttled to about 30 FPS. Shadows are limited to the lighting demo. No post-processing.
 
-Browser QA at 390px tested all 231 selection and animation paths, no captured JavaScript or WebGL errors, no horizontal overflow, and synthetic touch drag/pinch camera changes. Largest tested scene after the cartoon expansion: 5,750 triangles including the platform (the richer cartoons use the owner-approved higher budget; most other scenes are much smaller). This is not a physical Redmi 8 benchmark. Automated screenshots masked the WebGL canvas, so the actual visual appearance still needs owner review on a real device.
+Browser QA at 390px tested all 231 selection and animation paths, no captured JavaScript or WebGL errors, no horizontal overflow, and synthetic touch drag/pinch camera changes. Largest tested scene after the cartoon expansion: 19,678 triangles including the platform (the richer cartoons use the owner-approved higher budget; most other scenes are much smaller). This is not a physical Redmi 8 benchmark. Automated screenshots masked the WebGL canvas, so the actual visual appearance still needs owner review on a real device.
 
 History models are generic educational objects. The faceless rider does not represent any sacred historical personality. No sacred personalities are depicted.
 
@@ -308,4 +308,15 @@ Every model also has its own ready-to-copy iframe snippet under “Apni website 
 
 
 ### Detailed cartoon update
-Curly/layered hair, inner ears, eyebrows, eyes with pupil highlights, cheeks and nose, collars, pockets, belts, shoe accents and mitten/finger details were added. Clothing/accessories distinguish each character. Breathing/sway and a squash/stretch jump supplement the wave/walk motions. The default gallery opens on the detailed cartoon collection; use ?category=1 for the original characters. Latest full-path test: 231 entries, 29 categories, max 5,750 scene triangles, no captured JS/WebGL errors at 390px. The owner reported the earlier live viewer working on the phone; the richer version still needs visual/performance review.
+Curly/layered hair, inner ears, eyebrows, eyes with pupil highlights, cheeks and nose, collars, pockets, belts, shoe accents and mitten/finger details were added. Clothing/accessories distinguish each character. Breathing/sway and a squash/stretch jump supplement the wave/walk motions. The default gallery opens on the detailed cartoon collection; use ?category=1 for the original characters. Latest full-path test: 231 entries, 29 categories, max 19,678 scene triangles, no captured JS/WebGL errors at 390px. The owner reported the earlier live viewer working on the phone; the richer version still needs visual/performance review.
+
+
+## Advanced procedural character module
+
+The cartoon builder is organized into primitive/detail builders, a named bone hierarchy, smooth skin-weight generation, facial morph targets, generated toon materials, procedural motion and static-geometry packing. Each cartoon has 17 rig bones (root, spine, chest, neck, head, shoulders, elbows, hands, hips, knees and feet), seven THREE.SkinnedMesh surfaces for the torso/limbs, and 12 morph-enabled facial meshes for blink/open-mouth expressions. Hair and clothing details attach to the rig; they are not all individually skinned. Skinning uses smooth interpolated two-bone weights. No external rig, animation, texture or model files.
+
+Three-tone lighting comes from a generated 3-pixel DataTexture ramp, with per-vertex color modulation. CONFIG.characterRim controls a subtle custom rim-light shader: enabled on desktop widths above 650px and omitted on smaller screens. No expensive outline pass or post-processing. Local static detail meshes are merged by material within rig nodes to reduce draw calls; bones, skinned surfaces and morph meshes remain separate.
+
+Motion includes breathing, head turns, weight shift, blinking, waving, walking with bending knees/elbows, squash/stretch jumping, hand gestures, a clap-like sports gesture, dancing raincoat motion, and secondary hair/scarf sway. Each character combines a few motions, with a small themed stage. This is procedural animation, not motion capture or authored film-quality animation.
+
+Latest 390px QA: 231 model/animation paths, 29 categories, maximum scene 19,678 triangles; cap character 18,554 triangles, 89 draw calls, about 61 frames per two-second browser sample at pixel ratio 1. Skinning returned finite changing vertex positions; all seven skinned meshes and 12 facial morph meshes were detected. No captured JavaScript/WebGL errors. Desktop rim shader also compiled without captured errors. These browser signals do not guarantee Redmi 8 performance or visual quality. The owner reported the earlier live viewer working, but this advanced version still needs real-device review.
