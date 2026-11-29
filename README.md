@@ -48,7 +48,7 @@ Phone: select a category and item, drag to rotate, pinch to zoom. Desktop: drag 
 
 One selected scene only; old geometry disposed; low-poly primitives; pixel ratio capped at 1.5; animation throttled to about 30 FPS. Shadows are limited to the lighting demo. No post-processing.
 
-Browser QA at 390px tested all 231 selection and animation paths, no captured JavaScript or WebGL errors, no horizontal overflow, and synthetic touch drag/pinch camera changes. Largest tested scene after the cartoon expansion: 2,326 triangles including the platform (most scenes are much smaller). This is not a physical Redmi 8 benchmark. Automated screenshots masked the WebGL canvas, so the actual visual appearance still needs owner review on a real device.
+Browser QA at 390px tested all 231 selection and animation paths, no captured JavaScript or WebGL errors, no horizontal overflow, and synthetic touch drag/pinch camera changes. Largest tested scene after the cartoon expansion: 5,750 triangles including the platform (the richer cartoons use the owner-approved higher budget; most other scenes are much smaller). This is not a physical Redmi 8 benchmark. Automated screenshots masked the WebGL canvas, so the actual visual appearance still needs owner review on a real device.
 
 History models are generic educational objects. The faceless rider does not represent any sacred historical personality. No sacred personalities are depicted.
 
@@ -305,3 +305,7 @@ Every model also has its own ready-to-copy iframe snippet under “Apni website 
 | 29 | Gulabi bahar tree | `gulabi-bahar-tree` |
 | 29 | Chhatri acacia | `chhatri-acacia` |
 | 29 | Neela sabz willow | `neela-sabz-willow` |
+
+
+### Detailed cartoon update
+Curly/layered hair, inner ears, eyebrows, eyes with pupil highlights, cheeks and nose, collars, pockets, belts, shoe accents and mitten/finger details were added. Clothing/accessories distinguish each character. Breathing/sway and a squash/stretch jump supplement the wave/walk motions. The default gallery opens on the detailed cartoon collection; use ?category=1 for the original characters. Latest full-path test: 231 entries, 29 categories, max 5,750 scene triangles, no captured JS/WebGL errors at 390px. The owner reported the earlier live viewer working on the phone; the richer version still needs visual/performance review.
